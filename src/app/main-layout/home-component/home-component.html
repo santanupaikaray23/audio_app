@@ -1,0 +1,117 @@
+
+<mat-sidenav-container class="sidenav-container">
+
+  <!-- Side Navigation -->
+  <mat-sidenav
+    #drawer
+    class="sidenav"
+    fixedInViewport
+    [attr.role]="(isHandset$ | async) ? 'dialog' : 'navigation'"
+    [mode]="(isHandset$ | async) ? 'over' : 'side'"
+    [opened]="(isHandset$ | async) === false">
+
+    <!-- Sidebar Logo -->
+    <mat-toolbar class="side-nav-logo">
+      <a>
+        <mat-icon class="music-logo">library_music</mat-icon>
+        <span class="logo-text">Music App</span>
+      </a>
+    </mat-toolbar>
+    <mat-nav-list>
+      <!-- <mat-divider></mat-divider>
+      <a mat-list-item routerLink="/home" routerLinkActive="active-route3">
+        <div class="menu-items">
+          <mat-icon>home</mat-icon>
+          <p class="side-nav-menu-text">Home</p>
+        </div>
+      </a> -->
+      <mat-divider></mat-divider>
+      <a mat-list-item routerLink="/app-home-component" routerLinkActive="active-route3">
+        <div class="menu-items">
+          <mat-icon class="side-nav-menu-icon">home</mat-icon>
+          <p class="side-nav-menu-text">Home</p>
+        </div>
+      </a>
+      <mat-divider></mat-divider>
+    </mat-nav-list>
+  </mat-sidenav>
+  <!-- Main Content -->
+  <mat-sidenav-content>
+
+    <!-- Header Toolbar -->
+    <mat-toolbar class="main-header" color="primary">
+
+      @if (isHandset$ | async) {
+        <button
+          type="button"
+          aria-label="Toggle sidenav"
+          mat-icon-button
+          (click)="drawer.toggle()">
+
+          <mat-icon>menu</mat-icon>
+
+        </button>
+      }
+
+      <app-user-header style="flex: 1;"></app-user-header>
+
+    </mat-toolbar>
+
+    <!-- Music Library Content -->
+    <div class="music-container">
+
+      <h2 class="music-title">My Music Library</h2>
+
+      <div class="song-list">
+
+        <div class="song-card" *ngFor="let song of songs">
+
+          <!-- Music Icon -->
+          <div class="song-icon">
+            <mat-icon>music_note</mat-icon>
+          </div>
+
+          <!-- Song Information -->
+          <div class="song-details">
+
+            <h3>{{ song.audioName }}</h3>
+
+            <p>
+              <strong>Audio Type:</strong>
+              {{ song.audioType }}
+            </p>
+
+          </div>
+
+          <!-- Audio Player -->
+          <div class="audio-player">
+
+            <audio
+              controls
+              preload="metadata"
+              [src]="song.audioUrl"
+              (error)="onAudioError(song)">
+            </audio>
+
+          </div>
+
+        </div>
+
+        <!-- No Songs Message -->
+        <div class="no-songs" *ngIf="songs.length === 0">
+
+          <mat-icon>library_music</mat-icon>
+
+          <h3>No Songs Available</h3>
+
+          <p>Please upload a song to your music library.</p>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </mat-sidenav-content>
+
+</mat-sidenav-container>

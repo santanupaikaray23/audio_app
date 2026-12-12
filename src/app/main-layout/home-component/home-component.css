@@ -1,0 +1,89 @@
+
+/* Main Sidenav Container */
+.sidenav-container {
+  height: 100vh;
+  width: 100%;
+  background: #f5f6fa;
+}
+
+/* Sidebar */
+.sidenav {
+  width: 250px;
+  background: #ffffff;
+  border-right: 1px solid #e8eaf2;
+}
+
+/* Sidebar Logo */
+.side-nav-logo {
+  height: 75px;
+  background: #ffffff;
+  display: flex;
+  align-items: center;
+}
+
+.side-nav-logo a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: #252b48;
+}
+
+.music-logo {
+  font-size: 35px;
+  width: 40px;
+  height: 40px;
+  color: #667eea;
+}
+
+.logo-text {
+  font-size: 20px;
+  font-weight: bold;
+}
+
+/* Sidebar Menu */
+.menu-items {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  width: 100%;
+}
+
+.menu-items mat-icon {
+  color: #667eea;
+}
+
+.side-nav-menu-text {
+  margin: 0;
+  font-size: 15px;
+  color: #333b55;
+}
+
+/* Active Menu */
+.active-route3 {
+  background: #eef2ff !important;
+  border-left: 4px solid #667eea;
+}
+
+/* Main Header */
+.main-header {
+  min-height: 65px;
+  height: auto;
+  padding: 0 15px;
+  background: #ffffff;
+  color: #252b48;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  display: flex;
+  align-items: center;
+}
+
+/* Responsive Sidebar */
+@media (max-width: 650px) {
+  .sidenav {
+    width: 260px;
+  }
+
+  .main-header {
+    padding: 0 8px;
+  }
+}
